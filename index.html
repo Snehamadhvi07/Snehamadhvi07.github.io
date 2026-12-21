@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sneha S — Software Engineer · Backend & Data</title>
+<meta name="description" content="Sneha S, software engineer in Bengaluru. I design backend systems and data pipelines that stay correct under retries, crashes, late data and bad input.">
+<meta property="og:title" content="Sneha S — Software Engineer · Backend & Data">
+<meta property="og:description" content="Backend systems and data pipelines that stay correct when things go wrong.">
+<meta property="og:image" content="img/profile.jpg">
+<link rel="icon" href="img/profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b0b12; --text: #2b2b35; --muted: #6b6b78; --line: #e7e7ee; --bg: #fbfbfd; --card: #fff;
+    --accent: #4f46e5; --accent-2: #0ea5a4; --accent-soft: #eef0ff; --bad: #e5484d; --ok: #12a150;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.65 var(--sans); color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  .mono { font-family: var(--mono); }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 20; background: rgba(251,251,253,.82); backdrop-filter: saturate(180%) blur(12px);
+        border-bottom: 1px solid transparent; transition: border-color .2s; }
+  nav.scrolled { border-color: var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .logo { font: 600 15px var(--mono); color: var(--ink); }
+  .logo span { color: var(--accent); }
+  .nav-links a { color: var(--muted); font-size: 14.5px; margin-left: 26px; font-weight: 500; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links .cta { color: #fff; background: var(--ink); padding: 8px 14px; border-radius: 9px; }
+  .nav-links .cta:hover { color: #fff; opacity: .85; }
+
+  /* hero */
+  .hero { position: relative; padding: 84px 0 72px; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px; z-index: -1;
+                  background: radial-gradient(circle, rgba(79,70,229,.13), rgba(14,165,164,.06) 45%, transparent 70%); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .who { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .who img { width: 54px; height: 54px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+  .who b { display: block; color: var(--ink); }
+  .who small { color: var(--muted); font-size: 13.5px; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--ok);
+           background: #ecfdf3; border: 1px solid #c9f0d8; padding: 4px 11px; border-radius: 99px; margin-bottom: 18px; }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(18,161,80,.5); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(18,161,80,0); } 100% { box-shadow: 0 0 0 0 rgba(18,161,80,0); } }
+  h1 { font-size: clamp(36px, 5.2vw, 58px); line-height: 1.04; letter-spacing: -.035em; color: var(--ink); margin: 0 0 22px; font-weight: 800; }
+  h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 18.5px; color: var(--text); max-width: 540px; margin: 0 0 30px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 11px; font-weight: 600; font-size: 15px;
+         border: 1px solid var(--line); color: var(--ink); background: #fff; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .diagram { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 12px;
+             box-shadow: 0 24px 60px -24px rgba(30,30,80,.25); }
+  .diagram-head { display: flex; justify-content: space-between; align-items: center; font: 12px var(--mono); color: var(--muted); margin-bottom: 8px; }
+  .dots i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; background: #e2e2ea; }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .diagram .node rect { fill: #fff; stroke: #d9d9e6; stroke-width: 1.2; }
+  .diagram .node text { font: 600 12.5px var(--sans); fill: var(--ink); text-anchor: middle; }
+  .diagram .node .sub { font: 10.5px var(--mono); fill: var(--muted); font-weight: 400; }
+  .diagram .edge { stroke: #c9c9da; stroke-width: 1.5; fill: none; stroke-dasharray: 4 5; animation: dash 1.2s linear infinite; }
+  .diagram .edge.bad { stroke: #f3b7b9; }
+  @keyframes dash { to { stroke-dashoffset: -18; } }
+  .legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); padding: 8px 4px 2px; flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--accent); }
+  .legend span.r::before { background: var(--bad); }
+  .legend span.g::before { background: var(--accent-2); }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  .stat { padding: 22px 24px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat b { display: block; font-size: 28px; letter-spacing: -.02em; color: var(--ink); }
+  .stat span { font-size: 14px; color: var(--muted); }
+
+  section { padding: 92px 0 20px; }
+  .eyebrow { font: 500 13px var(--mono); color: var(--accent); margin-bottom: 10px; }
+  h2 { font-size: clamp(28px, 3.6vw, 38px); letter-spacing: -.025em; color: var(--ink); margin: 0 0 14px; line-height: 1.15; }
+  .section-lead { color: var(--muted); font-size: 17px; max-width: 640px; margin: 0 0 40px; }
+
+  /* principles */
+  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .principle { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; transition: transform .2s, box-shadow .2s; }
+  .principle:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(30,30,80,.3); }
+  .principle .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft);
+                    color: var(--accent); font: 600 15px var(--mono); margin-bottom: 14px; }
+  .principle h3 { font-size: 16.5px; color: var(--ink); margin: 0 0 6px; }
+  .principle p { font-size: 14.5px; margin: 0; color: var(--text); }
+  .principle small { display: block; margin-top: 10px; font: 12px var(--mono); color: var(--muted); }
+
+  /* filter */
+  .filters { display: flex; gap: 8px; margin: -12px 0 28px; flex-wrap: wrap; }
+  .filters button { font: 500 14px var(--sans); border: 1px solid var(--line); background: #fff; color: var(--text);
+                    padding: 7px 14px; border-radius: 99px; cursor: pointer; }
+  .filters button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* projects */
+  .project { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px 32px; margin-bottom: 22px;
+             transition: box-shadow .25s, border-color .25s; }
+  .project:hover { box-shadow: 0 20px 50px -28px rgba(30,30,80,.35); border-color: #dcdcea; }
+  .project.hide { display: none; }
+  .p-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .p-num { font: 500 13px var(--mono); color: var(--muted); }
+  .p-head h3 { font-size: 25px; letter-spacing: -.02em; color: var(--ink); margin: 2px 0 2px; }
+  .p-head .tagline { color: var(--muted); font-size: 15.5px; }
+  .p-link { font-weight: 600; font-size: 14.5px; white-space: nowrap; border: 1px solid var(--line); padding: 8px 14px; border-radius: 10px; color: var(--ink); }
+  .p-link:hover { border-color: var(--ink); }
+
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 20px 0 22px; padding: 14px 16px;
+          background: #f7f7fb; border: 1px dashed #dedeea; border-radius: 12px; font: 12.5px var(--mono); }
+  .flow .n { background: #fff; border: 1px solid #dcdce8; padding: 5px 10px; border-radius: 8px; color: var(--ink); white-space: nowrap; }
+  .flow .n.hot { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .flow .n.bad { border-color: #f3b7b9; color: var(--bad); background: #fff5f5; }
+  .flow .a { color: #a0a0b4; }
+
+  .p-body { display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; }
+  .p-body h4 { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+  .p-body p { margin: 0; }
+  .p-body ul { margin: 0; padding-left: 18px; }
+  .p-body li { margin: 5px 0; }
+  .proof { display: flex; gap: 12px; align-items: flex-start; margin: 22px 0 16px; padding: 14px 16px; border-radius: 12px;
+           background: linear-gradient(90deg, #eef0ff, #effaf9); font-size: 15px; color: var(--ink); }
+  .proof b { color: var(--accent); }
+  .proof .k { font: 600 11.5px var(--mono); color: #fff; background: var(--accent); padding: 3px 8px; border-radius: 6px; margin-top: 2px; white-space: nowrap; }
+  .chips span { display: inline-block; font: 12.5px var(--mono); color: #4a4a58; background: #f4f4f8; border: 1px solid var(--line);
+                border-radius: 7px; padding: 3px 9px; margin: 0 6px 6px 0; }
+
+  .frame { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+  .frame .bar { height: 30px; background: #f3f3f7; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 12px; gap: 6px; }
+  .frame .bar i { width: 9px; height: 9px; border-radius: 50%; background: #dadae4; }
+  .frame .bar span { font: 11.5px var(--mono); color: var(--muted); margin-left: 10px; }
+  .frame img { display: block; width: 100%; max-height: 440px; object-fit: cover; object-position: top; }
+  .term { margin-top: 18px; background: #0e0e16; color: #d7d7e2; border-radius: 12px; padding: 16px 18px; font: 12.8px/1.6 var(--mono); overflow-x: auto; }
+  .term .c { color: #7c7c95; } .term .g { color: #5ee0a0; } .term .r { color: #ff7a7f; } .term .y { color: #ffd479; }
+
+  /* experience */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .t-item { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 26px; margin-bottom: 16px; }
+  .t-item::before { content: ""; position: absolute; left: -28px; top: 28px; width: 14px; height: 14px; border-radius: 50%;
+                    background: #fff; border: 3px solid var(--accent); }
+  .t-item.alt::before { border-color: var(--accent-2); }
+  .t-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .t-top h3 { margin: 0; font-size: 18px; color: var(--ink); }
+  .t-top span { font: 13px var(--mono); color: var(--muted); }
+  .t-item .org { color: var(--muted); font-size: 14.5px; margin: 2px 0 10px; }
+  .t-item ul { margin: 0 0 12px; padding-left: 18px; }
+  .t-item li { margin: 5px 0; }
+  .creds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+  .cred { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .cred b { display: block; color: var(--ink); font-size: 15px; }
+  .cred span { color: var(--muted); font-size: 13.5px; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .skill { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+  .skill h3 { font-size: 15px; color: var(--ink); margin: 0 0 10px; }
+
+  /* contact */
+  .contact { margin: 40px 0 0; padding: 56px 48px; border-radius: 22px; color: #fff; text-align: center;
+             background: radial-gradient(circle at 20% 0%, #4f46e5, transparent 55%), radial-gradient(circle at 90% 100%, #0ea5a4, transparent 50%), #0e0e16; }
+  .contact h2 { color: #fff; }
+  .contact p { color: #c9c9da; font-size: 17px; max-width: 560px; margin: 0 auto 28px; }
+  .contact .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .contact .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
+  footer { text-align: center; color: var(--muted); font-size: 13.5px; padding: 36px 0 44px; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .diagram .edge, .badge i { animation: none; }
+  }
+
+  @media (max-width: 920px) {
+    .hero-grid, .p-body { grid-template-columns: 1fr; }
+    .principles { grid-template-columns: 1fr 1fr; }
+    .skills, .creds { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 18px; }
+    .nav-links a:not(.cta) { display: none; }
+    .hero { padding: 48px 0 48px; }
+    .principles, .skills, .creds { grid-template-columns: 1fr; }
+    .project { padding: 22px 20px; }
+    .contact { padding: 40px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#">sneha<span>.</span>s</a>
+    <div class="nav-links">
+      <a href="#approach">Approach</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="resume.pdf">Resume</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="who">
+        <img src="img/profile.jpg" alt="Sneha S">
+        <div><b>Sneha S</b><small>Software Engineer · Accenture (Uber) · Bengaluru</small></div>
+      </div>
+      <div class="badge"><i></i> Open to Software Engineer and Data Engineer roles</div>
+      <h1>I design systems that <span class="grad">stay correct</span> when things go wrong.</h1>
+      <p class="lead">Retries, crashes, late data, duplicate events, two requests in the same millisecond. I build backend
+        services and data pipelines in <b>Go, Python and SQL</b>, and I design for those failures first.</p>
+      <div class="btns">
+        <a class="btn primary" href="#work">See what I've built →</a>
+        <a class="btn" href="https://github.com/Snehamadhvi07">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/sneha-s-394856254/">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="diagram reveal" aria-label="Animated diagram of a data pipeline">
+      <div class="diagram-head"><span class="dots"><i></i><i></i><i></i></span><span>pipeline.live</span></div>
+      <svg viewBox="0 0 520 330" role="img" aria-label="Events flow from ingest through a log and stream processor into tables, an API and a dashboard; bad records are quarantined">
+        <path class="edge" d="M130 62 H205"/>
+        <path class="edge" d="M315 62 H390"/>
+        <path class="edge" d="M445 88 V232"/>
+        <path class="edge" d="M390 258 H315"/>
+        <path class="edge" d="M205 258 H130"/>
+        <path class="edge bad" d="M405 88 C 380 150, 350 160, 315 160"/>
+
+        <path id="happy" d="M75 62 H445 V258 H75" fill="none"/>
+        <path id="sad" d="M75 62 H405 C 380 150, 350 160, 260 160" fill="none"/>
+
+        <circle r="5" fill="#4f46e5"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#happy"/></animateMotion></circle>
+        <circle r="5" fill="#4f46e5"><animateMotion dur="7s" begin="-1.75s" repeatCount="indefinite"><mpath href="#happy"/></animateMotion></circle>
+        <circle r="5" fill="#0ea5a4"><animateMotion dur="7s" begin="-3.5s" repeatCount="indefinite"><mpath href="#happy"/></animateMotion></circle>
+        <circle r="5" fill="#4f46e5"><animateMotion dur="7s" begin="-5.25s" repeatCount="indefinite"><mpath href="#happy"/></animateMotion></circle>
+        <circle r="5" fill="#e5484d"><animateMotion dur="5s" begin="-1s" repeatCount="indefinite"><mpath href="#sad"/></animateMotion></circle>
+
+        <g class="node"><rect x="20" y="36" width="110" height="52" rx="10"/><text x="75" y="58">ingest</text><text class="sub" x="75" y="75">files · events</text></g>
+        <g class="node"><rect x="205" y="36" width="110" height="52" rx="10"/><text x="260" y="58">log</text><text class="sub" x="260" y="75">partitioned</text></g>
+        <g class="node"><rect x="390" y="36" width="110" height="52" rx="10" style="stroke:#4f46e5"/><text x="445" y="58">process</text><text class="sub" x="445" y="75">exactly-once</text></g>
+        <g class="node"><rect x="205" y="140" width="110" height="40" rx="10" style="stroke:#f3b7b9;fill:#fff7f7"/><text x="260" y="165" style="fill:#e5484d">quarantine</text></g>
+        <g class="node"><rect x="390" y="232" width="110" height="52" rx="10"/><text x="445" y="254">tables</text><text class="sub" x="445" y="271">validated</text></g>
+        <g class="node"><rect x="205" y="232" width="110" height="52" rx="10"/><text x="260" y="254">API</text><text class="sub" x="260" y="271">idempotent</text></g>
+        <g class="node"><rect x="20" y="232" width="110" height="52" rx="10" style="stroke:#0ea5a4"/><text x="75" y="254">dashboard</text><text class="sub" x="75" y="271">trusted</text></g>
+      </svg>
+      <div class="legend"><span>good records</span><span class="r">bad record → quarantined, not lost</span><span class="g">late event, still counted</span></div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:56px">
+    <div class="stats reveal">
+      <div class="stat"><b>2+ yrs</b><span>engineering on Uber's platform</span></div>
+      <div class="stat"><b>7</b><span>systems built from scratch</span></div>
+      <div class="stat"><b>75+</b><span>automated tests, incl. crash tests</span></div>
+      <div class="stat"><b>Databricks</b><span>Certified Data Engineer Associate</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="approach">
+    <div class="eyebrow">// how I build</div>
+    <h2>Four rules I design by</h2>
+    <p class="section-lead">The happy path is easy. These are the decisions that decide whether a system can be trusted,
+      and every project below is built around them.</p>
+    <div class="principles">
+      <div class="principle reveal"><div class="ico">01</div><h3>Assume it will fail</h3>
+        <p>Workers die mid-job, files arrive twice, phones send events late. I list the failures before writing code.</p>
+        <small>taskq · clickstream</small></div>
+      <div class="principle reveal"><div class="ico">02</div><h3>Make retries safe</h3>
+        <p>Idempotency keys, rebuild-not-patch loads, atomic claims. Running anything twice must give the same result.</p>
+        <small>tripflow · RideMatch</small></div>
+      <div class="principle reveal"><div class="ico">03</div><h3>Prove it with tests</h3>
+        <p>I kill processes mid-stream and check the output is identical, and fire concurrent requests at shared state.</p>
+        <small>clickstream · rate limiter</small></div>
+      <div class="principle reveal"><div class="ico">04</div><h3>Know when not to trust data</h3>
+        <p>Quarantine bad rows, reconcile counts, flag broken experiments, even when the numbers look great.</p>
+        <small>tripflow · abtest</small></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="eyebrow">// selected work</div>
+    <h2>Systems I've designed and built</h2>
+    <p class="section-lead">Each one targets a problem real companies run into in production. Each has its design decisions
+      written up, tests, and a demo you can run.</p>
+
+    <div class="filters" role="tablist">
+      <button class="on" data-f="all">All</button>
+      <button data-f="data">Data engineering</button>
+      <button data-f="backend">Backend &amp; distributed</button>
+      <button data-f="ml">ML &amp; analytics</button>
+    </div>
+
+    <article class="project reveal" data-cat="data">
+      <div class="p-head">
+        <div><div class="p-num">01 · data engineering</div><h3>tripflow</h3><div class="tagline">Incremental batch pipeline with data-quality gates</div></div>
+        <a class="p-link" href="https://github.com/Snehamadhvi07/tripflow">View code ↗</a>
+      </div>
+      <div class="flow"><span class="n">daily CSVs</span><span class="a">→</span><span class="n">sha256 manifest</span><span class="a">→</span><span class="n">bronze</span><span class="a">→</span><span class="n hot">silver · validate + dedupe</span><span class="a">→</span><span class="n">quality gate</span><span class="a">→</span><span class="n">gold</span><span class="a">|</span><span class="n bad">quarantine + reason</span></div>
+      <div class="p-body">
+        <div><h4>The hard problem</h4><p>Pipelines get re-run, sources re-send corrected files, and a Monday trip shows up in Tuesday's file.
+          Most pipelines double-count or silently drop data when that happens.</p></div>
+        <div><h4>How I designed it</h4><ul>
+          <li><b>Rebuild each affected date, never patch it</b>, so a re-run can't double-count.</li>
+          <li>Dates touched by late data are marked pending <b>in the same transaction</b> as the load.</li>
+          <li>Bad rows are quarantined with a reason, and a quality gate <b>keeps the last good version</b> if a day looks wrong.</li></ul></div>
+      </div>
+      <div class="proof"><span class="k">invariant</span><span>Every load must reconcile, <b>bronze = silver + quarantined + duplicates</b>, or the day is blocked from reaching dashboards.</span></div>
+      <div class="chips"><span>Python</span><span>SQL</span><span>SQLite</span><span>medallion architecture</span><span>data quality</span><span>pytest</span></div>
+    </article>
+
+    <article class="project reveal" data-cat="data">
+      <div class="p-head">
+        <div><div class="p-num">02 · data engineering · streaming</div><h3>clickstream</h3><div class="tagline">Real-time analytics on a Kafka-style log I built from scratch</div></div>
+        <a class="p-link" href="https://github.com/Snehamadhvi07/clickstream">View code ↗</a>
+      </div>
+      <div class="flow"><span class="n">events</span><span class="a">→</span><span class="n">partitioned log · offsets</span><span class="a">→</span><span class="n hot">event-time windows + watermark</span><span class="a">→</span><span class="n">sink (1 transaction)</span><span class="a">→</span><span class="n">live dashboard</span></div>
+      <div class="p-body">
+        <div><h4>The hard problem</h4><p>Events arrive out of order and late, and a processor can crash between writing results and
+          saving its position. Restarting then double-counts or loses data.</p></div>
+        <div><h4>How I designed it</h4><ul>
+          <li>Windows are based on <b>when events happened</b>, with a watermark that decides when a minute is final.</li>
+          <li>Late events go to a side table instead of silently changing published numbers.</li>
+          <li><b>Offsets, window state and results commit in one transaction</b>, giving exactly-once output.</li></ul></div>
+      </div>
+      <div class="proof"><span class="k">tested</span><span>Killed at four different points mid-stream, it <b>restarts and produces identical results</b> every time.</span></div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>localhost:8000 · clickstream</span></div><img src="img/clickstream.png" alt="clickstream live dashboard" loading="lazy"></div>
+      <div class="chips" style="margin-top:16px"><span>Python</span><span>stream processing</span><span>watermarks</span><span>FastAPI</span><span>SQLite</span></div>
+    </article>
+
+    <article class="project reveal" data-cat="backend">
+      <div class="p-head">
+        <div><div class="p-num">03 · backend · distributed systems</div><h3>RideMatch</h3><div class="tagline">Ride dispatch service: nearest driver, no double bookings</div></div>
+        <a class="p-link" href="https://github.com/Snehamadhvi07/ridematch">View code ↗</a>
+      </div>
+      <div class="flow"><span class="n">rider request</span><span class="a">→</span><span class="n">Redis GEOSEARCH</span><span class="a">→</span><span class="n hot">atomic claim (ZREM)</span><span class="a">→</span><span class="n">Postgres trip</span><span class="a">→</span><span class="n">state machine</span></div>
+      <div class="p-body">
+        <div><h4>The hard problem</h4><p>Two riders tap "request" in the same millisecond and both see the same nearest driver. A rider's
+          app times out and retries, creating a second trip.</p></div>
+        <div><h4>How I designed it</h4><ul>
+          <li><b>Atomic driver claim</b> in Redis: only one request can remove a driver from the available set.</li>
+          <li><b>Idempotency keys + advisory locks</b>, so a retry returns the same trip.</li>
+          <li>A partial unique index allows <b>one active trip per driver</b>; transitions use optimistic updates.</li></ul></div>
+      </div>
+      <div class="proof"><span class="k">guarantee</span><span>Illegal transitions return <b>FAILED_PRECONDITION</b>; a driver who isn't assigned gets <b>PERMISSION_DENIED</b>; repeated calls return the trip unchanged.</span></div>
+      <div class="chips"><span>Go</span><span>gRPC</span><span>PostgreSQL</span><span>Redis GEO</span><span>Docker</span></div>
+    </article>
+
+    <article class="project reveal" data-cat="ml data">
+      <div class="p-head">
+        <div><div class="p-num">04 · analytics · experimentation</div><h3>abtest</h3><div class="tagline">An A/B testing service that knows when not to trust a result</div></div>
+        <a class="p-link" href="https://github.com/Snehamadhvi07/abtest">View code ↗</a>
+      </div>
+      <div class="flow"><span class="n">hash(user) → variant</span><span class="a">→</span><span class="n">exposures</span><span class="a">→</span><span class="n">events</span><span class="a">→</span><span class="n hot">SRM check</span><span class="a">→</span><span class="n">z-test · CI · Welch</span><span class="a">→</span><span class="n">verdict</span></div>
+      <div class="p-body">
+        <div><h4>The hard problem</h4><p>A logging bug or an early peek can make a feature look like a big win. Teams ship it, and the
+          "win" was never real.</p></div>
+        <div><h4>How I designed it</h4><ul>
+          <li><b>Deterministic hash assignment</b>: the same user always gets the same variant, with no lookup table.</li>
+          <li>Only exposed users and post-exposure events count; the config is locked while running.</li>
+          <li>A <b>sample ratio mismatch check</b> and planned sample size gate every verdict.</li></ul></div>
+      </div>
+      <div class="proof"><span class="k">caught</span><span>A simulated logging bug inflated a real +15% lift to <b>+23.5% with p ≈ 10⁻¹¹</b>. The service marked it <b>invalid</b>.</span></div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>localhost:8000 · experiments</span></div><img src="img/abtest.png" alt="abtest results dashboard" loading="lazy"></div>
+      <div class="chips" style="margin-top:16px"><span>Python</span><span>statistics</span><span>SciPy</span><span>FastAPI</span><span>SQL</span></div>
+    </article>
+
+    <article class="project reveal" data-cat="backend">
+      <div class="p-head">
+        <div><div class="p-num">05 · backend · reliability</div><h3>taskq</h3><div class="tagline">Durable background-job queue with crash-safe workers</div></div>
+        <a class="p-link" href="https://github.com/Snehamadhvi07/taskq">View code ↗</a>
+      </div>
+      <div class="flow"><span class="n">enqueue (dedupe key)</span><span class="a">→</span><span class="n hot">atomic claim + lease</span><span class="a">→</span><span class="n">worker · heartbeat</span><span class="a">→</span><span class="n">done</span><span class="a">|</span><span class="n">retry w/ backoff</span><span class="a">|</span><span class="n bad">dead letter</span></div>
+      <div class="p-body">
+        <div><h4>The hard problem</h4><p>A worker gets killed mid-job. A frozen worker wakes up after its job was reassigned. One bad
+          payload crashes every worker that touches it.</p></div>
+        <div><h4>How I designed it</h4><ul>
+          <li><b>Leases + heartbeats</b> bring back jobs from dead workers, with no coordinator needed.</li>
+          <li><b>Fencing tokens</b> stop a stale worker from overwriting the new result.</li>
+          <li>Exponential backoff with jitter, dead letters for poison jobs, graceful shutdown on SIGTERM.</li></ul></div>
+      </div>
+      <div class="term"><span class="c">$ make demo</span>
+running 3 worker processes; the crash jobs kill their workers...
+<span class="y">worker 62133 died (exit 1); starting a replacement</span>
+done in 6.6s: {'queued': 0, 'running': 0, <span class="g">'succeeded': 52</span>, <span class="r">'dead': 3</span>}
+<span class="c"># 4 workers: ~3,000 jobs/s · no job lost when workers crash</span></div>
+      <div class="chips" style="margin-top:16px"><span>Python</span><span>multiprocessing</span><span>SQLite</span><span>concurrency</span></div>
+    </article>
+
+    <article class="project reveal" data-cat="backend">
+      <div class="p-head">
+        <div><div class="p-num">06 · backend · distributed systems</div><h3>Distributed rate limiter</h3><div class="tagline">One shared limit per client, across many servers</div></div>
+        <a class="p-link" href="https://github.com/Snehamadhvi07/rate-limiter">View code ↗</a>
+      </div>
+      <div class="flow"><span class="n">request (API key)</span><span class="a">→</span><span class="n">server ×2</span><span class="a">→</span><span class="n hot">Lua token bucket in Redis</span><span class="a">→</span><span class="n">200</span><span class="a">|</span><span class="n bad">429 + Retry-After</span></div>
+      <div class="p-body">
+        <div><h4>The hard problem</h4><p>In-memory limits break behind a load balancer: with two servers, a client gets roughly double
+          its limit. GET-then-SET in Redis races.</p></div>
+        <div><h4>How I designed it</h4><ul>
+          <li>Token-bucket state in Redis, refilled lazily, so <b>only two fields per client</b> are needed.</li>
+          <li>An <b>atomic Lua script</b> does read, refill, spend and write as one step.</li>
+          <li>Benchmarked against in-memory buckets to measure the trade-off.</li></ul></div>
+      </div>
+      <div class="proof"><span class="k">benchmark</span><span><b>~12,200 req/s</b> across two instances, staying <b>within ~1% of the configured limit</b>, for about 2–3 ms per request.</span></div>
+      <div class="chips"><span>Go</span><span>Redis</span><span>Lua</span><span>HTTP</span><span>load testing</span></div>
+    </article>
+
+    <article class="project reveal" data-cat="ml">
+      <div class="p-head">
+        <div><div class="p-num">07 · machine learning</div><h3>Fraud detection</h3><div class="tagline">A classifier for data where only 0.17% of rows are fraud</div></div>
+        <a class="p-link" href="https://github.com/Snehamadhvi07/fraud-detection">View code ↗</a>
+      </div>
+      <div class="flow"><span class="n">284,807 transactions</span><span class="a">→</span><span class="n">split by time</span><span class="a">→</span><span class="n">shared features</span><span class="a">→</span><span class="n hot">XGBoost · tuned threshold</span><span class="a">→</span><span class="n">FastAPI /predict</span></div>
+      <div class="p-body">
+        <div><h4>The hard problem</h4><p>A model that never flags fraud is 99.87% accurate and useless. Random splits leak the future into training.</p></div>
+        <div><h4>How I designed it</h4><ul>
+          <li>Train on the past and test on the future, <b>as in production</b>.</li>
+          <li>Models ranked by <b>PR-AUC</b>, not accuracy; the decision threshold is tuned on validation data.</li>
+          <li><b>One feature function</b> for training and serving, which prevents train/serve skew.</li></ul></div>
+      </div>
+      <div class="proof"><span class="k">result</span><span>Caught <b>56 of 75 frauds with 5 false alarms</b> out of 56,887 legitimate transactions (PR-AUC 0.78).</span></div>
+      <div class="chips"><span>Python</span><span>XGBoost</span><span>scikit-learn</span><span>pandas</span><span>FastAPI</span></div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <div class="eyebrow">// experience</div>
+    <h2>Where I've worked</h2>
+    <p class="section-lead">Production engineering on one of the world's largest ride-hailing platforms, and GenAI research before that.</p>
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-top"><h3>Associate Software Engineer</h3><span>Aug 2024 – Present</span></div>
+        <div class="org">Accenture · Client: Uber · Bengaluru</div>
+        <ul>
+          <li>Build Go workflows in Uber's Bazel monorepo that drive full trip flows (request, dispatch, acceptance,
+            navigation, completion) across rider, driver and backend services.</li>
+          <li>Refactored the regulatory rules engine by merging and retiring overlapping rules, so each requirement is
+            enforced in one place.</li>
+          <li>Built a Python ingestion pipeline that loads results from 100+ security checks into a MySQL schema I designed,
+            with rolling health-trend tables powering a Looker Studio dashboard.</li>
+          <li>Analysed partner balance data across about 10 currencies, separated recoverable from unrecoverable debt, and
+            reported risks and data-pipeline gaps to leadership.</li>
+        </ul>
+        <div class="chips"><span>Go</span><span>Python</span><span>Bazel</span><span>gRPC</span><span>Thrift</span><span>MySQL</span><span>Looker Studio</span></div>
+      </div>
+      <div class="t-item alt reveal">
+        <div class="t-top"><h3>GenAI Research Intern</h3><span>Oct 2023 – May 2024</span></div>
+        <div class="org">Unisys · Bengaluru</div>
+        <ul>
+          <li>Built RAG pipelines in Python with LangChain: document chunking, embedding generation and retrieval to ground
+            LLM answers in internal documents.</li>
+          <li>Evaluated open-source LLMs (Falcon-7B, Llama 2, Mistral-7B, Gemma, TinyLlama) on answer quality, latency and
+            context handling; received a Certificate of Recognition.</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>LangChain</span><span>RAG</span><span>LLM evaluation</span></div>
+      </div>
+    </div>
+    <div class="creds">
+      <div class="cred reveal"><b>B.E., Computer and Information Science</b><span>Nitte Meenakshi Institute of Technology · 2020 – 2024 · CGPA 8.0/10</span></div>
+      <div class="cred reveal"><b>Databricks Certified Data Engineer Associate</b><span>Databricks · 2026</span></div>
+      <div class="cred reveal"><b>API Development using Go</b><span>Udacity · 2026 · also AWS AI Practitioner Fundamentals</span></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow">// toolbox</div>
+    <h2>What I work with</h2>
+    <div class="skills" style="margin-top:28px">
+      <div class="skill reveal"><h3>Languages</h3><div class="chips"><span>Go</span><span>Python</span><span>SQL</span></div></div>
+      <div class="skill reveal"><h3>Data engineering</h3><div class="chips"><span>ETL pipelines</span><span>Databricks</span><span>PySpark</span><span>batch</span><span>streaming</span><span>data modeling</span><span>data quality</span></div></div>
+      <div class="skill reveal"><h3>Backend</h3><div class="chips"><span>REST</span><span>gRPC</span><span>Thrift</span><span>Protobuf</span><span>FastAPI</span><span>microservices</span><span>concurrency</span></div></div>
+      <div class="skill reveal"><h3>Data stores</h3><div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>Redis</span><span>SQLite</span></div></div>
+      <div class="skill reveal"><h3>Analytics, ML &amp; GenAI</h3><div class="chips"><span>pandas</span><span>SciPy</span><span>scikit-learn</span><span>XGBoost</span><span>A/B testing</span><span>Looker Studio</span><span>RAG</span></div></div>
+      <div class="skill reveal"><h3>Tooling</h3><div class="chips"><span>Git</span><span>Bazel</span><span>Docker</span><span>Linux</span><span>pytest</span></div></div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-bottom:0">
+    <div class="contact reveal">
+      <div class="eyebrow" style="color:#a5b4fc">// let's talk</div>
+      <h2>Let's build something reliable.</h2>
+      <p>I'm looking for Software Engineer and Data Engineer roles. If your team cares about systems that stay correct
+        under real-world mess, I'd love to hear from you.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn" href="mailto:snehamadhvi7@gmail.com">snehamadhvi7@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/sneha-s-394856254/">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/Snehamadhvi07">GitHub</a>
+        <a class="btn ghost" href="resume.pdf">Resume</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Designed and built by Sneha S · Bengaluru · 2026</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(b => b.classList.toggle('on', b === btn));
+    const f = btn.dataset.f;
+    document.querySelectorAll('.project').forEach(p => {
+      const show = f === 'all' || p.dataset.cat.split(' ').includes(f);
+      p.classList.toggle('hide', !show);
+      if (show) p.classList.add('in');
+    });
+  }));
+</script>
+</body>
+</html>
